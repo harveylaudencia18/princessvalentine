@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(to bottom right, #ff9ecf, #ffc0cb);
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Center Card */
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+    }
+
+    .card button {
+      padding: 12px 20px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    .yes:hover { background-color: #ff1a66; }
+    .no { background-color: #ccc; }
+
+    .message {
+      margin-top: 20px;
+      color: #ff4d88;
+      min-height: 40px;
+    }
+
+    /* Love Letter */
+    .letter {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1s ease;
+      color: #ff4d88;
+    }
+
+    .letter .flowers {
+      font-size: 40px;
+      margin-top: 15px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+      100% {transform: translateY(0);}
+    }
+
+    /* Polaroid Pictures */
+    .polaroid {
+      position: absolute;
+      width: 180px;
+      background: white;
+      padding: 10px 10px 25px 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      border-radius: 5px;
+      transition: 0.3s;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .polaroid p {
+      margin-top: 8px;
+      font-weight: bold;
+      color: #ff4d88;
+      font-size: 14px;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.1) rotate(0deg);
+      z-index: 10;
+    }
+
+    /* Initial Positions */
+    .p1 { top: 20px; left: 30px; transform: rotate(-8deg); }
+    .p2 { top: 50px; right: 30px; transform: rotate(6deg); }
+    .p3 { bottom: 50px; left: 50px; transform: rotate(4deg); }
+    .p4 { bottom: 40px; right: 50px; transform: rotate(-6deg); }
+
+    /* Bouquet display */
+    .bouquet {
+      font-size: 35px;
+      margin-top: 10px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Polaroid Pictures -->
+<div class="polaroid p1" onclick="showPicMessage('pic1')">
+  <img src="pic1.jpg" alt="Pic 1">
+  <p>Our Smile 💖</p>
+  <div class="bouquet" id="bouquet1" style="display:none;">💐🌹🌷</div>
+</div>
+
+<div class="polaroid p2" onclick="showPicMessage('pic2')">
+  <img src="pic2.jpg" alt="Pic 2">
+  <p>Favorite Moment 🌸</p>
+  <div class="bouquet" id="bouquet2" style="display:none;">💐🌸🌹</div>
+</div>
+
+<div class="polaroid p3" onclick="showPicMessage('pic3')">
+  <img src="pic3.jpg" alt="Pic 3">
+  <p>Cutie Us 😍</p>
+  <div class="bouquet" id="bouquet3" style="display:none;">💐🌷🌸</div>
+</div>
+
+<div class="polaroid p4" onclick="showPicMessage('pic4')">
+  <img src="pic4.jpg" alt="Pic 4">
+  <p>My Love 💞</p>
+  <div class="bouquet" id="bouquet4" style="display:none;">💐🌹💖</div>
+</div>
+
+<!-- Center Card -->
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button class="yes" onclick="showLove()">Yes 💕</button>
+  <button class="no" onclick="moveNo()">No 😢</button>
+
+  <div class="message" id="sadMessage"></div>
+  <div class="letter" id="loveLetter">
+    <p>My Love 💌</p>
+    <p>
+      Happy Valentine's Day! 💖<br>
+      Thank you for being my happiness, my safe place, and my everything.<br>
+      I love you more than words can explain. 🌹
+    </p>
+    <div class="flowers">💐🌸🌷🌹</div>
+  </div>
+</div>
+
+<script>
+  // Sad messages for No button
+  const sadMessages = [
+    "Why don't you want it? 🥺",
+    "Please click yes, love 😭",
+    "I'll give you chocolate 🍫",
+    "Don't break my heart 💔",
+    "Are you sure? Think again 😢"
+  ];
+
+  // Messages for pictures
+  const picMessages = {
+    pic1: "Remember our first selfie together 💕",
+    pic2: "This moment was unforgettable 🌸",
+    pic3: "Love your smile 😍",
+    pic4: "You make my heart happy 💖"
+  };
+
+  // Show sad message & move No button
+  function moveNo() {
+    const msg = sadMessages[Math.floor(Math.random() * sadMessages.length)];
+    document.getElementById("sadMessage").innerText = msg;
+
+    const noBtn = document.querySelector(".no");
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+    const randX = Math.floor(Math.random() * maxX);
+    const randY = Math.floor(Math.random() * maxY);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = randX + "px";
+    noBtn.style.top = randY + "px";
+  }
+
+  // Show love letter + bouquet
+  function showLove() {
+    document.getElementById("sadMessage").innerText = "";
+    document.getElementById("loveLetter").style.display = "block";
+  }
+
+  // Show picture message + bouquet
+  function showPicMessage(pic) {
+    document.getElementById("sadMessage").innerText = picMessages[pic];
+    document.getElementById("bouquet1").style.display = (pic==='pic1') ? 'block' : 'none';
+    document.getElementById("bouquet2").style.display = (pic==='pic2') ? 'block' : 'none';
+    document.getElementById("bouquet3").style.display = (pic==='pic3') ? 'block' : 'none';
+    document.getElementById("bouquet4").style.display = (pic==='pic4') ? 'block' : 'none';
+  }
+
+</script>
+
+</body>
+</html>
+
